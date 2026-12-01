@@ -1,0 +1,31 @@
+[project]
+name = "detector-misoginia"
+version = "0.1.0"
+requires-python = ">=3.9.16,<3.10"
+dependencies = [
+    "emoji==2.12.1",
+    "scikit-learn==1.6.1",
+    "sentence-transformers==5.1.2",
+]
+
+[tool.uv]
+constraint-dependencies = [
+    "torch==2.8.0",
+    "numpy==1.26.0",
+    "scipy==1.13.1",
+    "transformers==4.57.1",
+    "huggingface-hub==0.36.0",
+]
+
+[tool.uv.sources]
+torch = [{ index = "pytorch-cpu", marker = "sys_platform == 'linux' or sys_platform == 'win32'" }]
+
+[[tool.uv.index]]
+name = "pytorch-cpu"
+url = "https://download.pytorch.org/whl/cpu"
+explicit = true
+
+[[tool.uv.index]]
+name = "pypi"
+url = "https://pypi.org/simple"
+default = true

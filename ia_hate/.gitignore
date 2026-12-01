@@ -1,0 +1,5 @@
+/models/embeddings_learning4/
+/models/modelos_entrenados/
+/detector_misoginia/artefactos/
+.ipynb_checkpoints/
+__pycache__/
