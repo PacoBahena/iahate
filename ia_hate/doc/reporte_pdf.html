@@ -7526,7 +7526,10 @@ document.addEventListener("DOMContentLoaded", () => {
   for (const contenido of contenidos) {
     for (const tabla of contenido.querySelectorAll("table")) {
       const titulo = tabla.previousElementSibling;
-      if (/^Tabla \d+\b/.test(titulo?.textContent.trim() || "")) {
+      const nombre = titulo?.textContent.trim() || "";
+      if (/^Tabla A1\b/.test(nombre)) {
+        agrupar([titulo.previousElementSibling, titulo, tabla]);
+      } else if (/^Tabla \d+\b/.test(nombre)) {
         agrupar([titulo, tabla]);
       }
     }
@@ -8112,7 +8115,6 @@ $$</p>
 <li>$d_{w,c}$ es el número de textos de la clase $c$ que contienen $w$.</li>
 <li>$D_{c}$ es el número total de textos de esa clase.</li>
 </ul>
-<p>Las figuras 4 y 5 presentan las palabras con mayores contrastes entre clases según ambas medidas, que no necesariamente son las más frecuentes del corpus. Estas asociaciones describen la muestra y no determinan por sí solas la etiqueta de un texto. También deben interpretarse junto con los conteos observados, especialmente cuando una palabra aparece pocas veces.</p>
 </div>
 </div>
 </div>
@@ -8123,7 +8125,7 @@ $$</p>
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h4 id="3.3.4-Palabras-con-mayor-contraste-entre-clases">3.3.4 Palabras con mayor contraste entre clases<a class="anchor-link" href="#3.3.4-Palabras-con-mayor-contraste-entre-clases">¶</a></h4><p>Las figuras 4 y 5 muestran las palabras con mayores contrastes entre clases, medidos mediante el logaritmo de la razón de frecuencias relativas suavizadas. Los valores positivos indican una mayor asociación con la clase misógina y los negativos, con la no misógina. Se presentan las palabras con mayores contrastes observados, no necesariamente las palabras más frecuentes del corpus.</p>
+<h4 id="3.3.4-Palabras-con-mayor-contraste-entre-clases">3.3.4 Palabras con mayor contraste entre clases<a class="anchor-link" href="#3.3.4-Palabras-con-mayor-contraste-entre-clases">¶</a></h4><p>Las figuras 4 y 5 muestran las palabras con mayor contraste entre clases. En ambas, cuanto más se aleja una barra de cero, mayor es el contraste. En la figura 4, una barra hacia la derecha indica que la palabra representa una mayor proporción del total de palabras analizadas en la clase misógina. En la figura 5, indica que la palabra aparece en una mayor proporción de los textos de esa clase, aunque se repita varias veces en un mismo texto. En ambas figuras, una barra hacia la izquierda se interpreta de la misma manera para la clase no misógina.</p>
 <p>En la figura 4, que analiza las diferencias por palabras, aparecen insultos como «payasa», «pendeja» y «zorra», además de referencias al cuerpo. En la clase no misógina destacan términos como «exjugadores», «prisión», «condenados» y «arandina», que sugieren diferencias en los temas tratados.</p>
 </div>
 </div>
@@ -8439,7 +8441,7 @@ $$</p>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
 <p><a id="seccion-3-5"></a></p>
-<h3 id="3.5-Nubes-de-lemas">3.5 Nubes de lemas<a class="anchor-link" href="#3.5-Nubes-de-lemas">¶</a></h3><p>Las figuras 6 y 7 presentan las nubes de lemas de los textos misóginos y no misóginos, respectivamente. Se utilizaron lemas para agrupar variantes flexivas de una misma palabra, como «mujer» y «mujeres», y evitar que sus frecuencias aparezcan separadas. Las nubes resumen así el vocabulario predominante de cada clase después del filtrado léxico y la lematización.</p>
+<h3 id="3.5-Nubes-de-lemas">3.5 Nubes de lemas<a class="anchor-link" href="#3.5-Nubes-de-lemas">¶</a></h3><p>Un lema es la forma canónica de una palabra bajo la que se agrupan sus variantes flexivas. Por ejemplo, las apariciones de «mujer» y «mujeres» se cuentan juntas bajo el lema «mujer». Con este criterio se construyeron las nubes de las figuras 6 y 7, que muestran los lemas más frecuentes después del filtrado léxico en los textos misóginos y no misóginos, respectivamente.</p>
 <p>En la clase misógina destacan lemas como «mujer», «feminazi», «hombre» y «puta». En la clase no misógina también aparecen varios de estos términos, junto con otros como «arandina», «año» y «caso». Esta presencia compartida es consistente con el análisis léxico anterior: una palabra puede aparecer en ambas clases y adquirir distintas funciones según su contexto.</p>
 <p>Las nubes ofrecen una síntesis visual de las frecuencias dentro de cada clase. No obstante, el tamaño de un lema en una nube no debe compararse directamente con su tamaño en la otra, ya que cada visualización se escala por separado. Para comparar la asociación de las palabras con las clases se utilizan las medidas de frecuencia relativa presentadas anteriormente.</p>
 </div>
@@ -8511,8 +8513,7 @@ $$</p>
 <p>Ejemplo
 Observación A "Nunca Nunca confíes en una mujer" -&gt; [Nunca -&gt; 2, confíes -&gt; 1, en -&gt; 1, una -&gt; 1, mujer -&gt; 1].</p>
 <p>La bolsa de palabras representa los términos mediante sus conteos, sin ponderarlos por su frecuencia en el conjunto de documentos. En su versión basada en palabras individuales tampoco conserva su orden ni representa explícitamente relaciones semánticas. Sin embargo, el clasificador puede aprender asociaciones entre estos conteos y las etiquetas, por lo que constituye una referencia útil para comparar con representaciones más elaboradas.</p>
-<h4 id="4.2.2-TF-IDF">4.2.2 TF-IDF<a class="anchor-link" href="#4.2.2-TF-IDF">¶</a></h4><p>Consiste en generar vectores de alta dimensionalidad que reflejen la importancia de cada palabra en el corpus.
-El peso combina la frecuencia del término en un documento con una ponderación que disminuye cuando aparece en más documentos del corpus.</p>
+<h4 id="4.2.2-TF-IDF">4.2.2 TF-IDF<a class="anchor-link" href="#4.2.2-TF-IDF">¶</a></h4><p>TF-IDF representa cada documento mediante un vector en el que cada posición corresponde a un término del vocabulario. El peso de ese término combina su frecuencia en el documento con una ponderación que disminuye cuanto mayor es el número de documentos en los que aparece.</p>
 <p>TF-IDF representa patrones léxicos mediante palabras o n-gramas, pero no aprende por sí mismo relaciones semánticas entre expresiones diferentes.</p>
 <p>$$
 \text{tf-idf}(t, d) = \text{tf}(t, d) \cdot \left[ \log \left( \frac{N + 1}{\text{df}(t) + 1} \right) + 1 \right]
@@ -8603,7 +8604,6 @@ Observación C "prefiero hombres para este trabajo"</p>
 </tr>
 </tbody>
 </table>
-<p>Comentario.</p>
 <p>«Mujeres» recibe un IDF menor porque aparece en dos de los tres documentos. «Calladas» y «deben» reciben un IDF mayor porque aparecen en uno solo. Estos pesos reflejan su distribución entre documentos, no su capacidad discriminativa demostrada.
 En la observación C, las palabras pueden recibir pesos elevados aunque no sean explícitamente ofensivas. TF-IDF pondera su distribución en los documentos; estos valores no determinan por sí mismos el significado ni la etiqueta del mensaje.</p>
 <p>Notas:</p>
@@ -8686,7 +8686,7 @@ generan representaciones que dependen del contexto en el que aparece la palabra 
 <p><a id="seccion-5"></a></p>
 <h2 id="5.-Modelado">5. Modelado<a class="anchor-link" href="#5.-Modelado">¶</a></h2><p><a id="seccion-5-1"></a></p>
 <h3 id="5.1-Divisi%C3%B3n-de-los-datos">5.1 División de los datos<a class="anchor-link" href="#5.1-Divisi%C3%B3n-de-los-datos">¶</a></h3><p>La división de los datos se realizó en dos etapas. Primero, de los 10,682 textos de la base depurada, se reservó aproximadamente el 20 % para prueba: 2,137 observaciones. El 80 % restante, compuesto por 8,545 textos, constituyó el conjunto de desarrollo.</p>
-<p>Posteriormente, el conjunto de desarrollo se dividió en entrenamiento y validación: el 75 % se destinó al entrenamiento y el 25 % a la validación. Estas proporciones equivalen aproximadamente al 60 % y al 20 % de la base completa, respectivamente. La tabla 13 resume el tamaño y la función de cada conjunto.</p>
+<p>Posteriormente, el conjunto de desarrollo se dividió en entrenamiento y validación: el 75 % se destinó al entrenamiento y el 25 % a la validación. Estas proporciones equivalen aproximadamente al 60 % y al 20 % de la base completa, respectivamente. La tabla 13 resume el tamaño y la función de cada conjunto.</p>
 <p><strong>Tabla 13</strong><br/>
 <em>División de los datos en entrenamiento, validación y prueba</em></p>
 <table>
